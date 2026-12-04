@@ -16,6 +16,11 @@ set(IMNODES_SOURCES
         imnodes/imnodes.cpp
 )
 
+set(IMPLOT_SOURCES
+        implot/implot.cpp
+        implot/implot_items.cpp
+)
+
 file(GLOB FCT_IMGUI_HEADERS
         LIST_DIRECTORIES false
         CONFIGURE_DEPENDS
@@ -31,6 +36,7 @@ add_library(FCT_IMGUI STATIC
         src/GLFW_VK_ImguiContext.cpp
         ${IMGUI_SOURCES}
         ${IMNODES_SOURCES}
+        ${IMPLOT_SOURCES}
 )
 set_utf8_for_target(FCT_IMGUI)
 
@@ -57,6 +63,7 @@ target_include_directories(FCT_IMGUI PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/imgui
         ${CMAKE_CURRENT_SOURCE_DIR}/imgui/backends
         ${CMAKE_CURRENT_SOURCE_DIR}/imnodes
+        ${CMAKE_CURRENT_SOURCE_DIR}/implot
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
         $<INSTALL_INTERFACE:include>
 )
